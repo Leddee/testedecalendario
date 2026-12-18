@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParkFlow MKT — Calendário e Gestão de Postagens de Parques</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L15 8L21 9L17 14L18 20L12 17L6 20L7 14L3 9L9 8L12 2Z"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>ParkFlow <span>MKT</span></h1>
+          <p>Central de Postagens</p>
+        </div>
+        <button class="icon-btn mobile-close-btn" id="btnCloseSidebar" title="Fechar menu" aria-label="Fechar menu">
+          ✕
+        </button>
+      </div>
+
+      <div class="sidebar-cta">
+        <button class="btn btn-primary btn-block" id="btnSidebarNewPost">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Nova Postagem
+        </button>
+      </div>
+
+      <nav class="sidebar-section" aria-label="Visualizações">
+        <div class="section-label">VISÕES DO SETOR</div>
+        <button class="nav-view-btn active" data-view="week">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <line x1="9" y1="10" x2="9" y2="22"></line>
+            <line x1="15" y1="10" x2="15" y2="22"></line>
+          </svg>
+          <span>Grade Semanal (Seg–Dom)</span>
+        </button>
+        <button class="nav-view-btn" data-view="month">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Calendário Mensal</span>
+        </button>
+        <button class="nav-view-btn" data-view="routines">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="17 1 21 5 17 9"></polyline>
+            <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+            <polyline points="7 23 3 19 7 15"></polyline>
+            <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+          </svg>
+          <span>Rotina Fixa da Semana</span>
+        </button>
+        <button class="nav-view-btn" data-view="kanban">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="5" height="18" rx="1"></rect>
+            <rect x="10" y="3" width="5" height="12" rx="1"></rect>
+            <rect x="17" y="3" width="4" height="15" rx="1"></rect>
+          </svg>
+          <span>Fluxo / Produção (Kanban)</span>
+        </button>
+        <button class="nav-view-btn" data-view="list">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          <span>Planilha de Posts</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section parks-section">
+        <div class="section-header-row">
+          <span class="section-label">PARQUES (<span id="parksCountBadge">0</span>)</span>
+          <button class="text-action-btn" id="btnOpenParkModal" title="Adicionar ou editar parques">
+            + Gerenciar
+          </button>
+        </div>
+        <div class="parks-nav-list" id="sidebarParksList">
+          <!-- Renderizado via JS -->
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="section-label">FERRAMENTAS & DADOS</div>
+        <div class="footer-actions-grid">
+          <button class="footer-tool-btn" id="btnExportCSV" title="Baixar planilha compatível com Excel">
+            📊 Excel (.csv)
+          </button>
+          <button class="footer-tool-btn" id="btnPrintView" title="Imprimir ou salvar PDF do cronograma">
+            🖨️ Imprimir
+          </button>
+          <button class="footer-tool-btn" id="btnExportJSON" title="Salvar arquivo de backup dos dados">
+            💾 Backup
+          </button>
+          <button class="footer-tool-btn" id="btnImportJSON" title="Carregar arquivo de backup (.json)">
+            📂 Importar
+          </button>
+          <input type="file" id="inputImportJSON" accept=".json" hidden />
+        </div>
+        <div class="footer-bottom-row">
+          <button class="subtle-btn" id="btnToggleTheme" title="Alternar tema claro/escuro">
+            🌙 Tema Escuro
+          </button>
+          <button class="subtle-btn" id="btnResetDemo" title="Restaurar dados de demonstração">
+            ↺ Demo
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- OVERLAY MOBILE -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="main-area">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="btnOpenSidebar" aria-label="Abrir menu">
+            ☰
+          </button>
+          <div>
+            <h2 id="currentViewTitle">Grade Semanal de Postagens</h2>
+            <p class="topbar-subtitle" id="currentViewSubtitle">Organize o que cada parque posta de segunda a domingo e em quais canais</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="period-navigator" id="periodNavGroup">
+            <button class="icon-btn" id="btnPrevPeriod" title="Período anterior" aria-label="Período anterior">‹</button>
+            <button class="btn-today" id="btnTodayPeriod" title="Voltar para a data atual">Hoje</button>
+            <span class="period-label" id="currentPeriodLabel">—</span>
+            <button class="icon-btn" id="btnNextPeriod" title="Próximo período" aria-label="Próximo período">›</button>
+          </div>
+
+          <button class="btn btn-secondary" id="btnApplyRoutines" title="Gerar automaticamente na semana atual os posts da Rotina Fixa">
+            ⚡ Gerar Semana pela Rotina
+          </button>
+
+          <button class="btn btn-primary" id="btnHeaderNewPost">
+            + Novo Post
+          </button>
+        </div>
+      </header>
+
+      <!-- BARRA DE FILTROS -->
+      <section class="filters-bar" aria-label="Filtros de postagens">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="searchInput" placeholder="Buscar pauta, legenda, lugar ou responsável..." />
+        </div>
+
+        <div class="filter-selects">
+          <select id="filterPark" aria-label="Filtrar por parque">
+            <option value="all">🏞️ Todos os Parques</option>
+          </select>
+
+          <select id="filterChannel" aria-label="Filtrar por lugar ou rede social">
+            <option value="all">📍 Todos os Lugares / Canais</option>
+          </select>
+
+          <select id="filterStatus" aria-label="Filtrar por status">
+            <option value="all">📌 Todos os Status</option>
+            <option value="idea">💡 Ideia / Pauta</option>
+            <option value="production">🎨 Em Produção</option>
+            <option value="approval">⏳ Em Aprovação</option>
+            <option value="scheduled">📅 Agendado</option>
+            <option value="published">✅ Publicado</option>
+          </select>
+
+          <select id="filterFormat" aria-label="Filtrar por formato">
+            <option value="all">🎬 Todos os Formatos</option>
+            <option value="Reels / Vídeo">Reels / Vídeo Curto</option>
+            <option value="Carrossel">Carrossel</option>
+            <option value="Arte Estática">Arte Estática</option>
+            <option value="Stories">Sequência de Stories</option>
+            <option value="Foto Real">Foto Real do Parque</option>
+            <option value="Anúncio (Ads)">Tráfego Pago (Ads)</option>
+            <option value="Comunicado">Comunicado / Texto</option>
+          </select>
+
+          <button class="btn-clear-filters" id="btnClearFilters" hidden>
+            Limpar filtros ✕
+          </button>
+        </div>
+      </section>
+
+      <!-- FAIXA DE INDICADORES (KPIs) -->
+      <section class="kpi-strip" id="kpiStrip" aria-label="Resumo do setor">
+        <!-- Renderizado via JS -->
+      </section>
+
+      <!-- ÁREA DINÂMICA DAS VISÕES -->
+      <main class="workspace-content" id="mainViewContainer">
+        <!-- Renderizado via JS -->
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL 1: CRIAR / EDITAR POSTAGEM -->
+  <div class="modal-overlay" id="postModal" hidden>
+    <div class="modal-card modal-lg" role="dialog" aria-modal="true" aria-labelledby="postModalTitle">
+      <div class="modal-header">
+        <div>
+          <h3 id="postModalTitle">Nova Postagem</h3>
+          <p class="modal-subtitle">Defina o parque, dia, lugares de publicação, status e materiais</p>
+        </div>
+        <button class="icon-btn" data-close-modal="postModal" aria-label="Fechar">✕</button>
+      </div>
+
+      <form id="postForm" class="modal-body">
+        <input type="hidden" id="postId" />
+
+        <!-- Seleção de Parque(s) -->
+        <div class="form-group">
+          <div class="label-row">
+            <label class="form-label">Parque(s) desta postagem <span class="req">*</span></label>
+            <button type="button" class="link-btn" id="btnSelectAllParks">Selecionar todos (campanha em rede)</button>
+          </div>
+          <div class="park-checkbox-grid" id="postParksSelector">
+            <!-- Renderizado via JS -->
+          </div>
+          <small class="field-hint" id="parkSelectHint">Dica: ao criar, você pode marcar vários parques para replicar a mesma pauta automaticamente.</small>
+        </div>
+
+        <div class="form-row cols-3">
+          <div class="form-group col-span-2">
+            <label class="form-label" for="postTitle">Título / Pauta do Post <span class="req">*</span></label>
+            <input type="text" id="postTitle" required placeholder="Ex: Reels Toboágua Radical + Combo Segunda Premiada" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="postStatus">Status no Setor</label>
+            <select id="postStatus">
+              <option value="idea">💡 Ideia / Pauta</option>
+              <option value="production">🎨 Em Produção</option>
+              <option value="approval">⏳ Em Aprovação</option>
+              <option value="scheduled">📅 Agendado</option>
+              <option value="published">✅ Publicado</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row cols-4">
+          <div class="form-group">
+            <label class="form-label" for="postDate">Data da Postagem <span class="req">*</span></label>
+            <input type="date" id="postDate" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="postTime">Horário</label>
+            <input type="time" id="postTime" value="11:00" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="postFormat">Formato</label>
+            <select id="postFormat">
+              <option value="Reels / Vídeo">Reels / Vídeo Curto</option>
+              <option value="Carrossel">Carrossel</option>
+              <option value="Arte Estática">Arte Estática</option>
+              <option value="Stories">Sequência de Stories</option>
+              <option value="Foto Real">Foto Real do Parque</option>
+              <option value="Anúncio (Ads)">Tráfego Pago (Ads)</option>
+              <option value="Comunicado">Comunicado / Texto</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="postCategory">Objetivo / Pilar</label>
+            <select id="postCategory">
+              <option value="Promoção & Ingressos">🎟️ Promoção & Ingressos</option>
+              <option value="Atrações & Radical">🎢 Atrações & Lazer</option>
+              <option value="Família & Natureza">👨‍👩‍👧‍👦 Família & Experiência</option>
+              <option value="Prova Social">⭐ Prova Social / Repost</option>
+              <option value="Bastidores">🎬 Bastidores & Equipe</option>
+              <option value="Informativo">ℹ️ Horários & Dicas</option>
+              <option value="Evento / Feriado">🎉 Evento / Temporada</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- LUGARES / CANAIS -->
+        <div class="form-group">
+          <label class="form-label">Em quais lugares será postado? <span class="req">*</span></label>
+          <div class="channels-picker" id="postChannelsPicker">
+            <!-- Renderizado via JS -->
+          </div>
+          <div class="custom-places-wrapper">
+            <input type="text" id="postCustomPlaces" placeholder="Outros lugares específicos (ex: Grupos de Excursão, Lista VIP Agências, Outdoor, Parceiros...)" />
+          </div>
+        </div>
+
+        <div class="form-row cols-2">
+          <div class="form-group">
+            <label class="form-label" for="postResponsible">Responsável pela entrega</label>
+            <input type="text" id="postResponsible" list="teamSuggestions" placeholder="Ex: Ana (Social), Lucas (Design)..." />
+            <datalist id="teamSuggestions">
+              <option value="Social Media"></option>
+              <option value="Design / Criação"></option>
+              <option value="Videomaker"></option>
+              <option value="Tráfego Pago"></option>
+              <option value="Comercial / Parcerias"></option>
+            </datalist>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="postMediaUrl">Link da Arte / Drive / Canva</label>
+            <input type="url" id="postMediaUrl" placeholder="https://drive.google.com/... ou link do Canva" />
+          </div>
+        </div>
+
+        <div class="form-row cols-2">
+          <div class="form-group">
+            <div class="label-row">
+              <label class="form-label" for="postCaption">Legenda (Copy) & Hashtags</label>
+              <button type="button" class="link-btn" id="btnCopyCaption">📋 Copiar legenda</button>
+            </div>
+            <textarea id="postCaption" rows="4" placeholder="Escreva aqui o texto da publicação, CTA (link na bio / WhatsApp) e hashtags..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="postNotes">Briefing / Observações do Setor</label>
+            <textarea id="postNotes" rows="4" placeholder="Ex: Destacar estacionamento grátis, usar logo nova do verão, marcar influenciadora..."></textarea>
+          </div>
+        </div>
+
+        <div class="checklist-bar">
+          <span class="checklist-title">Checklist de Produção:</span>
+          <label class="chk-pill">
+            <input type="checkbox" id="chkArtReady" />
+            <span>🎨 Arte / Vídeo pronto</span>
+          </label>
+          <label class="chk-pill">
+            <input type="checkbox" id="chkCopyReady" />
+            <span>✍️ Legenda revisada</span>
+          </label>
+          <label class="chk-pill">
+            <input type="checkbox" id="chkApproved" />
+            <span>👍 Aprovado pela coordenação</span>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <div class="footer-left-btns">
+            <button type="button" class="btn btn-danger-ghost" id="btnDeletePost" hidden>🗑️ Excluir</button>
+            <button type="button" class="btn btn-secondary" id="btnDuplicatePost" hidden>📑 Duplicar</button>
+          </div>
+          <div class="footer-right-btns">
+            <button type="button" class="btn btn-ghost" data-close-modal="postModal">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Salvar Postagem</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: GERENCIAR PARQUES -->
+  <div class="modal-overlay" id="parkModal" hidden>
+    <div class="modal-card modal-md" role="dialog" aria-modal="true" aria-labelledby="parkModalTitle">
+      <div class="modal-header">
+        <div>
+          <h3 id="parkModalTitle">Gerenciar Parques</h3>
+          <p class="modal-subtitle">Cadastre as unidades/parques atendidos pelo setor de marketing</p>
+        </div>
+        <button class="icon-btn" data-close-modal="parkModal" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <form id="parkForm" class="park-editor-box">
+          <input type="hidden" id="parkId" />
+          <div class="section-label" id="parkFormModeLabel">ADICIONAR NOVO PARQUE</div>
+          <div class="form-row cols-3">
+            <div class="form-group col-span-2">
+              <label class="form-label" for="parkName">Nome do Parque <span class="req">*</span></label>
+              <input type="text" id="parkName" required placeholder="Ex: Acqua Park Sol Nascente" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="parkTag">Sigla (3-5 letras) <span class="req">*</span></label>
+              <input type="text" id="parkTag" maxlength="6" required placeholder="Ex: ACQUA" />
+            </div>
+          </div>
+
+          <div class="form-row cols-2">
+            <div class="form-group">
+              <label class="form-label" for="parkLocation">Cidade / Região</label>
+              <input type="text" id="parkLocation" placeholder="Ex: Olímpia - SP" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="parkColor">Cor de Identificação</label>
+              <div class="color-input-row">
+                <input type="color" id="parkColor" value="#0ea5e9" />
+                <div class="color-swatches" id="parkColorSwatches">
+                  <button type="button" class="swatch" data-color="#0ea5e9" style="background:#0ea5e9" aria-label="Azul"></button>
+                  <button type="button" class="swatch" data-color="#10b981" style="background:#10b981" aria-label="Verde"></button>
+                  <button type="button" class="swatch" data-color="#f97316" style="background:#f97316" aria-label="Laranja"></button>
+                  <button type="button" class="swatch" data-color="#8b5cf6" style="background:#8b5cf6" aria-label="Roxo"></button>
+                  <button type="button" class="swatch" data-color="#ec4899" style="background:#ec4899" aria-label="Rosa"></button>
+                  <button type="button" class="swatch" data-color="#eab308" style="background:#eab308" aria-label="Amarelo"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="parkNotes">Foco de Marketing / Público-alvo</label>
+            <input type="text" id="parkNotes" placeholder="Ex: Foco em famílias, passaporte anual e excursões escolares" />
+          </div>
+
+          <div class="park-form-actions">
+            <button type="button" class="btn btn-ghost" id="btnCancelParkEdit" hidden>Cancelar edição</button>
+            <button type="submit" class="btn btn-primary" id="btnSavePark">Salvar Parque</button>
+          </div>
+        </form>
+
+        <div class="existing-parks-section">
+          <div class="section-label">PARQUES CADASTRADOS</div>
+          <div id="parksManagerList" class="parks-manager-list">
+            <!-- Renderizado via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CRIAR / EDITAR REGRA DE ROTINA SEMANAL -->
+  <div class="modal-overlay" id="routineModal" hidden>
+    <div class="modal-card modal-md" role="dialog" aria-modal="true" aria-labelledby="routineModalTitle">
+      <div class="modal-header">
+        <div>
+          <h3 id="routineModalTitle">Pauta Fixa da Semana</h3>
+          <p class="modal-subtitle">Ex: "Toda segunda-feira postar Promoção da Semana no Instagram e WhatsApp"</p>
+        </div>
+        <button class="icon-btn" data-close-modal="routineModal" aria-label="Fechar">✕</button>
+      </div>
+
+      <form id="routineForm" class="modal-body">
+        <input type="hidden" id="routineId" />
+
+        <div class="form-row cols-3">
+          <div class="form-group">
+            <label class="form-label" for="routineDay">Dia da Semana <span class="req">*</span></label>
+            <select id="routineDay" required>
+              <option value="1">Segunda-feira</option>
+              <option value="2">Terça-feira</option>
+              <option value="3">Quarta-feira</option>
+              <option value="4">Quinta-feira</option>
+              <option value="5">Sexta-feira</option>
+              <option value="6">Sábado</option>
+              <option value="0">Domingo</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="routineParkId">Parque <span class="req">*</span></label>
+            <select id="routineParkId" required>
+              <!-- Renderizado via JS (inclui opção "Todos os Parques") -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="routineTime">Horário Padrão</label>
+            <input type="time" id="routineTime" value="10:30" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="routineTitle">O que postar neste dia? <span class="req">*</span></label>
+          <input type="text" id="routineTitle" required placeholder="Ex: Segunda Premiada — Lote Promocional da Semana" />
+        </div>
+
+        <div class="form-row cols-2">
+          <div class="form-group">
+            <label class="form-label" for="routineFormat">Formato Padrão</label>
+            <select id="routineFormat">
+              <option value="Reels / Vídeo">Reels / Vídeo Curto</option>
+              <option value="Carrossel">Carrossel</option>
+              <option value="Arte Estática">Arte Estática</option>
+              <option value="Stories">Sequência de Stories</option>
+              <option value="Foto Real">Foto Real do Parque</option>
+              <option value="Anúncio (Ads)">Tráfego Pago (Ads)</option>
+              <option value="Comunicado">Comunicado / Texto</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="routineResponsible">Responsável Padrão</label>
+            <input type="text" id="routineResponsible" list="teamSuggestions" placeholder="Ex: Social Media" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Em quais lugares publicar? <span class="req">*</span></label>
+          <div class="channels-picker" id="routineChannelsPicker">
+            <!-- Renderizado via JS -->
+          </div>
+          <div class="custom-places-wrapper">
+            <input type="text" id="routineCustomPlaces" placeholder="Outros lugares (ex: Grupos de Turismo, Lista de Transmissão...)" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="routineNotes">Orientação fixa / Briefing</label>
+          <textarea id="routineNotes" rows="2" placeholder="Instruções recorrentes para quem for produzir esta pauta toda semana..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <div class="footer-left-btns">
+            <button type="button" class="btn btn-danger-ghost" id="btnDeleteRoutine" hidden>🗑️ Excluir Regra</button>
+          </div>
+          <div class="footer-right-btns">
+            <button type="button" class="btn btn-ghost" data-close-modal="routineModal">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Salvar Pauta Fixa</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
